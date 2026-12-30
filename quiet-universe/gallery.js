@@ -1,7 +1,6 @@
 const $=s=>document.querySelector(s)
 const paths={
  heart:'M20.9 5.8c-2.2-2.5-6.2-2.5-8.9.6-2.7-3.1-6.7-3.1-8.9-.6C.7 8.5 2 12.5 4.4 14.8L12 21l7.6-6.2C22 12.5 23.3 8.5 20.9 5.8Z',
- download:'M12 3v12m-5-5 5 5 5-5M4 15v4a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4',
  search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5',
  close:'M5 5l14 14M19 5 5 19',left:'m15 5-7 7 7 7',right:'m9 5 7 7-7 7',
  grid:'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z'
@@ -35,11 +34,19 @@ function render(){
  $('#results span').textContent=(fav?'Favorites · ':'')+list.length+' wallpaper'+(list.length===1?'':'s')
  $('#empty').hidden=!!list.length
  $('#empty h2').textContent=fav&&!likes.size?'No favorites yet':'No matches found'
- $('#empty p').textContent=fav&&!likes.size?'Tap the heart on a wallpaper to save it on this device.':'Try another theme or a shorter search.'
- grid.innerHTML=list.map((a,i)=>'<figure data-id="'+a.id+'"><a class="view" href="art/'+a.file+'.jpg" aria-label="Preview '+a.name+'"><img loading="'+(i<5?'eager':'lazy')+'" width="480" height="1040" src="thumb/'+a.file+'.webp" alt="'+a.name+' — '+a.quote+'"></a><button class="like" '+heart(a)+'>'+icon('heart',20)+'</button><figcaption class="caption"><a href="art/'+a.file+'.jpg"><strong>'+a.name+'</strong><small>'+a.theme+'</small></a><a class="download" href="art/'+a.file+'.jpg" download aria-label="Download '+a.name+'">'+icon('download',20)+'</a></figcaption></figure>').join('')
+ $('#empty p').textContent=fav&&!likes.size?'Tap the heart on a wallpaper to add it to your favorites.':'Try another theme or a shorter search.'
+ grid.innerHTML=list.map((a,i)=>`
+ <figure data-id="${a.id}">
+  <button class="view" aria-label="Preview ${a.name}" aria-haspopup="dialog">
+   <img draggable="false" loading="${i<5?'eager':'lazy'}" width="480" height="1040" src="thumb/${a.file}.webp" alt="${a.name} — ${a.quote}">
+  </button>
+  <button class="like" ${heart(a)}>${icon('heart',20)}</button>
+  <figcaption class="caption"><button aria-haspopup="dialog"><strong>${a.name}</strong><small>${a.theme}</small></button></figcaption>
+ </figure>`).join('')
 }
 function updateHeart(a){
  const btn=$('.save')
+ btn.querySelector('span').textContent=likes.has(a.id)?'Remove from favorites':'Add to favorites'
  btn.setAttribute('aria-pressed',likes.has(a.id))
  btn.setAttribute('aria-label',(likes.has(a.id)?'Remove from':'Add to')+' favorites')
 }
@@ -50,24 +57,22 @@ function toggle(a){
 }
 grid.onclick=e=>{
  const item=e.target.closest('figure')
- if(!item||e.target.closest('.download'))return
+ if(!item)return
  const a=art[Number(item.dataset.id)-1]
  if(e.target.closest('.like')){
  toggle(a);grid.querySelector('[data-id="'+a.id+'"] .like')?.focus({preventScroll:true})
- }else if(e.target.closest('a')){
+ }else if(e.target.closest('button')){
  e.preventDefault();slides=list.slice();show(slides.indexOf(a));viewer.showModal()
  }
 }
 function show(n){
  current=(n+slides.length)%slides.length
  const a=slides[current]
- $('#large').src='art/'+a.file+'.jpg'
+ $('#large').src='thumb/'+a.file+'.webp'
  $('#large').alt=a.name+' — '+a.quote
  $('.overline').textContent=a.theme
  $('.info h2').textContent=a.name
  $('#phrase').textContent=a.quote
- $('#get').href='art/'+a.file+'.jpg'
- $('#get').download=a.file+'.jpg'
  $('.step span').textContent=(current+1)+' / '+slides.length
  $('.step').hidden=slides.length===1
  updateHeart(a)
@@ -81,6 +86,9 @@ $('#next').onclick=()=>show(current+1)
 let startX
 $('#large').ontouchstart=e=>startX=e.touches[0].clientX
 $('#large').ontouchend=e=>{const d=e.changedTouches[0].clientX-startX;if(Math.abs(d)>48)show(current-Math.sign(d))}
+document.addEventListener('contextmenu',event=>{
+ if(event.target.closest('.view, #large'))event.preventDefault()
+})
 function search(on){
  finder.hidden=!on
  $('.searchBtn').setAttribute('aria-expanded',on)
@@ -95,41 +103,3 @@ $('#favorites').onclick=()=>{fav=!fav;theme='All';query.value='';$('#themes').sc
 $('#clear').onclick=$('#browse').onclick=()=>{fav=false;theme='All';query.value='';$('#themes').scrollLeft=0;render()}
 $('#top').onclick=()=>window.scrollTo(0,0)
 render()
-
-// Use the stored ZIP headers and original JPEG bytes so the gallery never loads the entire archive at startup.
-function unpack(b64){return Uint8Array.from(atob(b64),c=>c.charCodeAt(0))}
-let dismiss
-function notice(text,delay){
- clearTimeout(dismiss);$('#status span').textContent=text;$('#status').hidden=false
- if(delay)dismiss=setTimeout(()=>$('#status').hidden=true,delay)
-}
-$('#status button').onclick=()=>$('#status').hidden=true
-$('#all').onclick=async()=>{
- const button=$('#all')
- button.disabled=true
- const controller=new AbortController()
- const parts=[]
- let done=0,index=0
- notice('Preparing 50 wallpapers (51 MB)…')
- try{
-  async function fetchNext(){
-   while(index<art.length){
-    const i=index++, a=art[i],res=await fetch('art/'+a.file+'.jpg',{signal:controller.signal})
-    if(!res.ok)throw Error()
-    const file=await res.blob()
-    if(file.size!==a.size)throw Error()
-    parts[2*i]=unpack(a.header);parts[2*i+1]=file
-    notice('Preparing wallpapers · '+(++done)+' of 50')
-   }
-  }
-  await Promise.all(Array.from({length:4},fetchNext))
-  parts.push(unpack(directory))
-  const link=document.createElement('a')
-  link.href=URL.createObjectURL(new Blob(parts,{type:'application/zip'}))
-  link.download='The-Quiet-Universe-50.zip'
-  document.body.append(link);link.click();link.remove()
-  setTimeout(()=>URL.revokeObjectURL(link.href),120000)
-  notice('Your wallpaper ZIP is ready.',4000)
- }catch{controller.abort();notice('Couldn’t load every wallpaper. Please try again.',8000)}
- finally{button.disabled=false}
-}

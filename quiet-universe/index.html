@@ -2,17 +2,16 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Quiet Universe · Watercolor Wallpapers</title>
-<meta name="description" content="Explore 50 pastel watercolor phone wallpapers with gentle reminders. Save your favorites or download the collection in 1080 × 2340 resolution.">
+<meta name="description" content="Explore 50 pastel watercolor phone wallpapers with gentle reminders. Browse ten themes and keep a list of your favorite designs.">
 <meta name="theme-color" content="#fffcfa">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
-<script src="catalog.js" defer></script><script src="gallery.js" defer></script>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=2">
+<script src="catalog.js?v=2" defer></script><script src="gallery.js?v=2" defer></script>
 </head><body>
 <header><div class="wrap top">
 <a class="brand" href="./"><img alt="" src="mark.svg">The Quiet Universe</a>
 <nav aria-label="Gallery tools">
 <button data-icon="search" class="searchBtn" aria-label="Search wallpapers" aria-expanded="false" aria-controls="finder"></button>
 <button data-icon="heart" id="favorites" aria-label="Favorites" aria-pressed="false"><span>Favorites</span><b hidden>0</b></button>
-<button data-icon="download" class="primary" id="all" aria-label="Download all 50 wallpapers as a ZIP"><span>Download all</span></button>
 </nav></div></header>
 <main>
 <section class="hero">
@@ -30,10 +29,9 @@
 <footer class="wrap"><span>The Quiet Universe</span><button id="top">Back to top</button></footer>
 <dialog id="viewer" aria-label="Wallpaper preview">
 <button data-icon="close" class="close" aria-label="Close preview"></button>
-<div class="details"><img id="large" alt="">
-<div class="info"><div class="overline"></div><h2></h2><p id="phrase"></p><p class="meta">1080 × 2340 px &nbsp; · &nbsp; JPG</p>
-<div class="actions"><a class="primary" data-icon="download" id="get">Download</a><button data-icon="heart" class="save"></button></div>
+<div class="details"><img draggable="false" id="large" alt="">
+<div class="info"><div class="overline"></div><h2></h2><p id="phrase"></p><p class="meta">Preview only</p>
+<div class="actions"><button data-icon="heart" class="save"><span>Add to favorites</span></button></div>
 <div class="step"><button id="prev" data-icon="left" aria-label="Previous wallpaper"></button><span aria-live="polite"></span><button id="next" data-icon="right" aria-label="Next wallpaper"></button></div></div></div>
 </dialog>
-<div id="status" hidden role="status"><span></span><button data-icon="close" aria-label="Dismiss"></button></div>
 </body></html>
