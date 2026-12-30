@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Quiet Universe · Watercolor Wallpapers</title>
+<meta name="description" content="Explore 50 pastel watercolor phone wallpapers with gentle reminders. Save your favorites or download the collection in 1080 × 2340 resolution.">
+<meta name="theme-color" content="#fffcfa">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<script src="catalog.js" defer></script><script src="gallery.js" defer></script>
+</head><body>
+<header><div class="wrap top">
+<a class="brand" href="./"><img alt="" src="mark.svg">The Quiet Universe</a>
+<nav aria-label="Gallery tools">
+<button data-icon="search" class="searchBtn" aria-label="Search wallpapers" aria-expanded="false" aria-controls="finder"></button>
+<button data-icon="heart" id="favorites" aria-label="Favorites" aria-pressed="false"><span>Favorites</span><b hidden>0</b></button>
+<button data-icon="download" class="primary" id="all" aria-label="Download all 50 wallpapers as a ZIP"><span>Download all</span></button>
+</nav></div></header>
+<main>
+<section class="hero">
+<div class="ornament" aria-hidden="true"><svg viewBox="0 0 68 28" height="30" fill="currentColor"><path d="M34 0Q35 13 46 14Q35 15 34 28Q33 15 22 14Q33 13 34 0M9 8Q10 14 15 15Q10 16 9 22Q8 16 3 15Q8 14 9 8M59 8Q60 14 65 15Q60 16 59 22Q58 16 53 15Q58 14 59 8"/></svg></div>
+<h1>Watercolor <em>Wallpapers</em></h1>
+<p>50 gentle reminders for your phone screen</p>
+</section>
+<section class="wrap collection" aria-label="Wallpaper collection">
+<div id="finder" hidden><label data-icon="search" for="query" aria-label="Search by name, theme or quote"></label><input type="search" id="query" autocomplete="off" placeholder="Name, theme or quote"><button id="endSearch" data-icon="close" aria-label="Close search"></button></div>
+<div id="themes" role="group" aria-label="Filter by theme"></div>
+<div id="results" hidden><span aria-live="polite"></span><button id="clear">Show all</button></div>
+<div id="grid"></div>
+<div id="empty" hidden><span data-icon="heart"></span><h2></h2><p></p><button id="browse" class="primary">Browse wallpapers</button></div>
+</section></main>
+<footer class="wrap"><span>The Quiet Universe</span><button id="top">Back to top</button></footer>
+<dialog id="viewer" aria-label="Wallpaper preview">
+<button data-icon="close" class="close" aria-label="Close preview"></button>
+<div class="details"><img id="large" alt="">
+<div class="info"><div class="overline"></div><h2></h2><p id="phrase"></p><p class="meta">1080 × 2340 px &nbsp; · &nbsp; JPG</p>
+<div class="actions"><a class="primary" data-icon="download" id="get">Download</a><button data-icon="heart" class="save"></button></div>
+<div class="step"><button id="prev" data-icon="left" aria-label="Previous wallpaper"></button><span aria-live="polite"></span><button id="next" data-icon="right" aria-label="Next wallpaper"></button></div></div></div>
+</dialog>
+<div id="status" hidden role="status"><span></span><button data-icon="close" aria-label="Dismiss"></button></div>
+</body></html>
